@@ -1,0 +1,21 @@
+name: Projections
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+  security-events: write
+  actions: read
+jobs:
+  projections:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: githubnext/projections@sarif-action
+        with:
+          build-from-source: true
+          trust: true
+          sarif: true

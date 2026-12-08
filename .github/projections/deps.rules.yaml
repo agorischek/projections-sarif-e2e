@@ -1,0 +1,13 @@
+format: projections.rules
+version: 0
+selectors:
+  entities:
+    ui: {description: The UI., name: ui}
+rules:
+  # The UI goes through the API.
+  - id: ui-never-uses-db
+    description: The UI never depends on the database directly.
+    enforcement: required
+    never:
+      select: {from: ui, to: {name: db}}
+      reach: direct

@@ -1,0 +1,1 @@
+{"id": "deps", "title": "Dependencies", "renderer": "graph", "extractor": {"command": ["node", "extract.mjs"]}}

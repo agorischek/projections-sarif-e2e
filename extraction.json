@@ -1,0 +1,53 @@
+{
+  "protocolVersion": 0,
+  "schema": "graph/v0",
+  "entities": [
+    {
+      "id": "ui",
+      "kind": "package",
+      "label": "ui",
+      "data": {
+        "name": "ui"
+      }
+    },
+    {
+      "id": "api",
+      "kind": "package",
+      "label": "api",
+      "data": {
+        "name": "api"
+      }
+    },
+    {
+      "id": "db",
+      "kind": "package",
+      "label": "db",
+      "data": {
+        "name": "db"
+      }
+    }
+  ],
+  "relationships": [
+    {
+      "id": "ui->api",
+      "kind": "depends-on",
+      "from": "ui",
+      "to": "api"
+    },
+    {
+      "id": "ui->db",
+      "kind": "depends-on",
+      "from": "ui",
+      "to": "db",
+      "evidence": [
+        {
+          "kind": "import",
+          "source": "ui/reports.js",
+          "location": {
+            "line": 2
+          }
+        }
+      ]
+    }
+  ]
+}
