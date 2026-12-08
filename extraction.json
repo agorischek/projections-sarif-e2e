@@ -33,21 +33,6 @@
       "kind": "depends-on",
       "from": "ui",
       "to": "api"
-    },
-    {
-      "id": "ui->db",
-      "kind": "depends-on",
-      "from": "ui",
-      "to": "db",
-      "evidence": [
-        {
-          "kind": "import",
-          "source": "ui/reporting.js",
-          "location": {
-            "line": 5
-          }
-        }
-      ]
     }
   ]
 }
